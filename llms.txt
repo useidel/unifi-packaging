@@ -1,0 +1,27 @@
+# unifi-packaging
+
+> Fedora RPM and Debian/Raspbian packaging work for the UniFi Network Application.
+
+The repository contains packaging files and automation for creating Linux packages for the UniFi server/controller. GitHub Actions workflows integrate with Copr and Open Build Service.
+
+## Repository overview
+
+- [Source repository](https://github.com/useidel/unifi-packaging): Canonical GitHub repository, including source files, issues, history, and repository metadata.
+- [README](https://raw.githubusercontent.com/useidel/unifi-packaging/HEAD/README.md): Primary project documentation and usage notes.
+
+## Topics
+
+- UniFi
+- Fedora/RPM packaging
+- Debian packaging
+- Copr
+- Open Build Service
+
+## Additional resources
+
+- [GitHub Actions](https://github.com/useidel/unifi-packaging/actions)
+
+## Optional
+
+- [Repository activity](https://github.com/useidel/unifi-packaging/commits): Commit history for implementation changes and maintenance context.
+- [Issues](https://github.com/useidel/unifi-packaging/issues): Questions, bug reports, and project discussions when enabled.
