@@ -1,17 +1,42 @@
 [Unit]
-Description=Ubiquiti UniFi server
-After=local-fs.target remote-fs.target network-online.target
-Wants=network-online.target
+Description=unifi
+Requires=network.target
+After=network.target
 
 [Service]
-Type=simple
 User=unifi
-WorkingDirectory=/usr/share/unifi
-EnvironmentFile=-/etc/sysconfig/unifi
-Environment=JAVA_HOME=/usr/lib/jvm/jre-11
-ExecStart=/usr/lib/jvm/jre-11/bin/java $JAVA_OPTS -jar /usr/share/unifi/lib/ace.jar start
-ExecStop=/usr/lib/jvm/jre-11/bin/java $JAVA_OPTS -jar /usr/share/unifi/lib/ace.jar stop
-Restart=on-success
+Restart=always
+TimeoutSec=15min
+KillMode=process
+NotifyAccess=main
+WorkingDirectory=/usr/lib/unifi/
+RuntimeDirectory=unifi
+SuccessExitStatus=143
+RestartPreventExitStatus=2
+Type=notify
+Environment="UNIFI_CORE_ENABLED=false" "UNIFI_MONGODB_SERVICE_ENABLED=false" "UNIFI_JVM_OPTS=-Xmx1024M -XX:+UseParallelGC"
+EnvironmentFile=-/usr/lib/unifi/data/system_env
+EnvironmentFile=-/etc/default/unifi
+ExecStartPre=/usr/sbin/unifi-network-service-helper init
+ExecStartPre=+/usr/sbin/unifi-network-service-helper init-uos
+ExecStart=/usr/lib/jvm/jre-25/bin/java \
+    -Dfile.encoding=UTF-8 \
+    -Djava.awt.headless=true \
+    -Dapple.awt.UIElement=true \
+    -Dunifi.core.enabled=${UNIFI_CORE_ENABLED} \
+    -Dunifi.mongodb.service.enabled=${UNIFI_MONGODB_SERVICE_ENABLED} \
+    $UNIFI_JVM_OPTS \
+    -XX:+ExitOnOutOfMemoryError \
+    -XX:+CrashOnOutOfMemoryError \
+    -XX:ErrorFile=/usr/lib/unifi/logs/unifi_crash.log \
+    -Xlog:gc:logs/gc.log:time:filecount=2,filesize=5M \
+    --add-opens java.base/java.lang=ALL-UNNAMED \
+    --add-opens java.base/java.time=ALL-UNNAMED \
+    --add-opens java.base/sun.security.util=ALL-UNNAMED \
+    --add-opens java.base/java.io=ALL-UNNAMED \
+    --add-opens java.rmi/sun.rmi.transport=ALL-UNNAMED \
+    -jar /usr/lib/unifi/lib/ace.jar start
+ExecStopPost=+/usr/sbin/unifi-network-service-helper cleanup
 
 [Install]
 WantedBy=multi-user.target
