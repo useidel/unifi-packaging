@@ -12,7 +12,7 @@
 %global unifidir %{_prefix}/lib/unifi
 
 Name:           unifi
-Version:        11.1.65
+Version:        11.1.61
 Release:        1%{?dist}
 Summary:        Ubiquiti UniFi Network server
 
@@ -99,7 +99,7 @@ install -D -p -m 0644 %{SOURCE5} %{buildroot}%{_sysusersdir}/unifi.conf
 %attr(0750,unifi,unifi) %dir %{_localstatedir}/log/unifi
 
 %changelog
-* Thu Dec 17 2026 Udo Seidel <udoseidel@gmx.de> - 11.1.65-1
+* Thu Dec 17 2026 Udo Seidel <udoseidel@gmx.de> - 11.1.61-1
 - Upgrade
 
 * Thu Dec 17 2026 Udo Seidel <udoseidel@gmx.de> - 10.6.109-1

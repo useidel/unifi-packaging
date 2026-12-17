@@ -1,7 +1,7 @@
-unifi (11.1.65-1) unstable; urgency=medium
+unifi (11.1.61-1) unstable; urgency=medium
 
   * Update to new version
-  * See: https://community.ui.com/releases/UniFi-Network-Application-11-1-65/d043fc83-2a42-47f4-ad40-28c72c620923
+  * See: https://community.ui.com/releases/UniFi-Network-Application-11-1-61/d5c47b21-996c-4386-bee9-18643d92b2e7
 
  -- Udo Seidel <udoseidel@gmx.de>  Thu, 17 dec 2026 18:24:31 +0200
 
